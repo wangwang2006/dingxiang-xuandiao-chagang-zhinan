@@ -1,5 +1,8 @@
 # 选调罗盘 · 本地 MVP v0.44
 
+> **在线演示：** <https://wangwang2006.github.io/dingxiang-xuandiao-chagang-zhinan/>  
+> **GitHub 仓库：** <https://github.com/wangwang2006/dingxiang-xuandiao-chagang-zhinan>
+
 一个**规则引擎零依赖、本地运行**的选调选岗工作台原型；AI 辅助解读为可选外部 API。用户填写院校、学历、专业类、性别、政治面貌、学生干部经历、荣誉奖学金、绩点排名等资料，系统从当前已入库的全国岗位总库按画像做结构化初筛，排除已明确的硬条件不符岗位，再按综合分取前 50 条，输出「冲／稳／保」相对分档岗位表，每行最后一列都有官方附件及具体位置。
 
 > ⚠️ 非官方工具。当前分为两层数据：**默认主榜**从全国岗位总库按画像筛选并排序取前 50 条，总库已导入 18 个省级地区共 **6,522 条职位表记录（合计 10,797 个计划）**；**人工核验种子库**保留 85 条完全规则化记录，可在结果区切换到“种子核验”作对照参考。总库仍不是全国全量，尚无 13 个省级地区；2027 届数据仅供 2028 届备考参考，最终以当年官方公告、职位表及资格审查为准。
@@ -8,7 +11,7 @@
 
 ## GitHub Pages 部署与在线演示
 
-- 仓库根目录就是可运行的站点，`index.html` 位于根目录；`.github/workflows/pages.yml` 会在推送到 `main` 后自动发布。
+- 当前在线地址为 <https://wangwang2006.github.io/dingxiang-xuandiao-chagang-zhinan/>。仓库根目录就是可运行的站点，`index.html` 位于根目录；`.github/workflows/pages.yml` 会在推送到 `main` 后自动发布。
 - 首次发布时在 GitHub 仓库 `Settings → Pages → Build and deployment` 中把 Source 设为 `GitHub Actions`。工作流使用 `actions/configure-pages@v5` 的 `enablement: true`，公开仓库通常会在首次运行时自动启用 Pages；如未自动启用，手动选择即可。
 - GitHub Pages 只提供静态文件。**规则推荐、岗位总库、搜索、详情、CSV 导出和种子核验可以在线使用；`server.py` 的 `/api/config`、`/api/advice` 不会在 Pages 上运行**。页面会提示“静态部署：AI 需自备后端”，规则推荐不受影响。
 - 如需 AI 辅助解读，请在本机运行 `server.py`，或另行部署 Python 后端。不要把 API Key 写进仓库或任何静态文件。
