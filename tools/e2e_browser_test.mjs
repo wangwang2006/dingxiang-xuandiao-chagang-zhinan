@@ -147,13 +147,35 @@ try {
     showAll: document.getElementById('showAllSeed').checked
   }))()`);
   check('总库6,522条、18个省级地区', base.hero === '6,522' && base.total === '6,522' && base.provinces === '18', JSON.stringify(base));
-  check('主榜默认从总库筛出493个候选并取前50条，首条为GD-0003，保持相对分档',
+  const defaults = await ev(`({
+    school: document.getElementById('school').value,
+    degree: document.getElementById('degree').value,
+    major: document.getElementById('major').value,
+    targetYear: document.getElementById('targetYear').value,
+    gender: document.querySelector('input[name="gender"]:checked')?.value,
+    politics: document.getElementById('politics').value,
+    cadre: document.getElementById('cadre').value,
+    rank: document.getElementById('rank').value,
+    honors: [...document.querySelectorAll('input[name="honor"]:checked')].map(el => el.value),
+    military: document.getElementById('military').checked,
+    legalA: document.getElementById('legalA').checked,
+    legalC: document.getElementById('legalC').checked
+  })`);
+  check('默认画像：男、中山大学、物理学类本科、前10%、仅国家奖学金，其他条件保持原默认',
+    defaults.school === '中山大学' && defaults.degree === 'bachelor' && defaults.major === '0702'
+    && defaults.targetYear === '2028' && defaults.gender === 'male' && defaults.politics === 'party'
+    && defaults.cadre === 'unknown' && defaults.rank === 'top10'
+    && defaults.honors.length === 1 && defaults.honors[0] === 'national_scholarship'
+    && defaults.military === false && defaults.legalA === false && defaults.legalC === false,
+    JSON.stringify(defaults));
+  check('主榜默认从总库筛出577个候选并取前50条，首条为GD-0003，保持相对分档',
     base.seedRows === 50 && base.poolCatalogActive && !base.poolSeedActive
     && base.firstId === 'GD-0003' && !base.showAll && base.seedToggleHidden
-    && base.seedSub.includes('全国岗位总库') && base.seedSub.includes('493 个候选岗位')
-    && base.seedSub.includes('结构化校验通过 491') && base.seedSub.includes('含待核项 2')
+    && base.seedSub.includes('全国岗位总库')
+    && base.seedSub.includes('577 个候选岗位') && base.seedSub.includes('结构化校验通过 491')
+    && base.seedSub.includes('含待核项 86')
     && base.seedSub.includes('前 50 条') && base.seedSub.includes('冲刺 20 · 稳妥 15 · 保底 15')
-    && base.seedSub.includes('前50条中 2 个含待核项'),
+    && base.seedSub.includes('前50条中 8 个含待核项'),
     JSON.stringify(base));
   check('默认主榜50行均来自总库，不混入P开头种子ID', await ev(`[...document.querySelectorAll('#jobsBody tr')].every(tr => !/^P\\d+$/.test(tr.dataset.id))`));
   const verifiedMajors = await ev(`(() => {
@@ -162,17 +184,18 @@ try {
     const evaluation = id => t.evaluateCatalogJob(find(id), t.DEFAULT_PROFILE);
     const result = t.evaluateCatalogProfile(t.DEFAULT_PROFILE, SELECTION_CATALOG.jobs);
     return {
-      excluded: ['GD-0014', 'HLJ-0007', 'HUN-0169', 'HUN-0124', 'SC-0298', 'XJ-0039', 'YN-0374', 'JS-0107', 'YN-0471'].every(id => !evaluation(id)),
+      excluded: ['GD-0014', 'HLJ-0007', 'HUN-0169', 'HUN-0124', 'SC-0298', 'XJ-0039', 'YN-0374', 'YN-0471'].every(id => !evaluation(id)),
       hunanScience: evaluation('HUN-0170')?.status,
       hunanScienceType: evaluation('HUN-0170')?.major.matchType,
       yunnanCorrection: evaluation('YN-0541')?.status,
       pending: result.candidates.filter(item => item.status === 'conditional').map(item => item.position.id).sort()
     };
   })()`);
-  check('官方专业目录核实：广东信息电子/黑龙江法学/湖南工学/云南法医等明确剔除，湖南理学与云南更正条款核实通过',
+  check('官方专业目录核实：广东信息电子/黑龙江法学/湖南工学/云南法医等明确剔除，湖南理学与云南更正条款核实通过；默认86条待核含北京、天津信息缺口',
     verifiedMajors.excluded && verifiedMajors.hunanScience === 'eligible' && verifiedMajors.hunanScienceType === 'official-category'
     && verifiedMajors.yunnanCorrection === 'eligible'
-    && verifiedMajors.pending.length === 2 && verifiedMajors.pending[0] === 'BJ-0125' && verifiedMajors.pending[1] === 'TJ-0004',
+    && verifiedMajors.pending.length === 86
+    && verifiedMajors.pending.includes('BJ-0125') && verifiedMajors.pending.includes('TJ-0004'),
     JSON.stringify(verifiedMajors));
   check('31省覆盖清单18已入库／13待补', base.coverage === 31 && base.coverageSummary === '18 / 31');
   const schoolScopeLinks = await ev(`({ csv: document.querySelectorAll('a[href="学校范围校验清单.csv"]').length, json: document.querySelectorAll('a[href="school-source-manifest.json"]').length })`);
@@ -204,15 +227,17 @@ try {
       legalCDefault: document.getElementById('legalC').checked
     };
   })()`);
-  check('剩余2条仅缺本人信息：C证可解除云南2条，北京2年干部经历可解除，1–2年不满足2年要求',
+  check('个人信息缺口可定向解除：C证可解除云南2条，北京2年干部经历可解除，1–2年不满足2年要求',
     profileGaps.legalC === 'eligible' && profileGaps.bjTwoYears === 'eligible' && profileGaps.bjOneYear === 'excluded'
     && profileGaps.legalCField && profileGaps.legalCDefault === false,
     JSON.stringify(profileGaps));
   await ev(`document.getElementById('legalC').click(); true`);
   await sleep(450);
   const legalCUi = await ev(`({ subtitle: document.getElementById('resultSubtitle').textContent, legalC: document.getElementById('legalC').checked })`);
-  check('勾选法律职业资格C证后，总库候选由493增至495（云南2条C证岗位恢复）',
-    legalCUi.legalC && legalCUi.subtitle.includes('495 个候选岗位') && legalCUi.subtitle.includes('含待核项 2'), JSON.stringify(legalCUi));
+  check('勾选法律职业资格C证后，总库候选由577增至579（云南2条C证岗位恢复）',
+    legalCUi.legalC && legalCUi.subtitle.includes('579 个候选岗位')
+    && legalCUi.subtitle.includes('结构化校验通过 493') && legalCUi.subtitle.includes('含待核项 86'),
+    JSON.stringify(legalCUi));
   await ev(`document.getElementById('legalC').click(); true`);
   await sleep(450);
   const quotaInfo = await ev(`({
@@ -251,7 +276,7 @@ try {
   check('AI请求只带当前榜单前10条总库推荐岗位与画像摘要，不直接携带API密钥或完整总库',
     aiPayload.jobs === 10 && aiPayload.first.rank === 1 && aiPayload.first.code === '19900012791003'
     && aiPayload.profile.school === '中山大学' && aiPayload.profile.major.includes('物理学类')
-    && !aiPayload.hasApiKey && aiPayload.matchedCount === 493
+    && !aiPayload.hasApiKey && aiPayload.matchedCount === 577
     && aiPayload.keys.includes('pool') && aiPayload.keys.includes('profile') && aiPayload.keys.includes('jobs')
     && 'education' in aiPayload.first && 'majorUndergrad' in aiPayload.first
     && aiPayload.profile.legalC === false
@@ -318,10 +343,13 @@ try {
   await click('catalogPoliticsProfile');
 
   await click('catalogRankProfile');
+  check('排名初筛：本科前10%满足江苏132条本科前50%门槛，仍筛出6,522条', (await ev(`document.getElementById('catalogCount').textContent`)) === '筛出 6,522 条');
+  await setValue('rank', 'bottom50', 'change');
   check('排名初筛：江苏132条本科前50%门槛，后50%筛出6,390条', (await ev(`document.getElementById('catalogCount').textContent`)) === '筛出 6,390 条');
   await setValue('catalogProvince', '江苏', 'change');
   check('排名初筛：江苏132条均要求本科前50%，后50%筛出0条', (await ev(`document.getElementById('catalogCount').textContent`)) === '筛出 0 条');
   await setValue('catalogProvince', 'all', 'change');
+  await setValue('rank', 'top10', 'change');
   await click('catalogRankProfile');
 
   const legal = await ev(`(() => {
@@ -712,7 +740,7 @@ try {
   check('切回总库推荐：恢复前50条、首条GD-0003，扩展开关隐藏',
     catalogRestored.rows === 50 && catalogRestored.firstId === 'GD-0003'
     && catalogRestored.catalogActive && catalogRestored.toggleHidden
-    && catalogRestored.sub.includes('493 个候选岗位'),
+    && catalogRestored.sub.includes('577 个候选岗位'),
     JSON.stringify(catalogRestored));
 
   const csv = await ev(`(() => {
@@ -726,8 +754,8 @@ try {
   check('CSV构建：公式注入置于单引号内', csv.injection.includes("'=1+1") && csv.injection.includes('a""b'));
 
   await resetSeedView();
-  const reset = await ev(`({ rows: document.querySelectorAll('#jobsBody tr').length, showAll: document.getElementById('showAllSeed').checked, total: document.getElementById('catalogCount').textContent, firstId: document.querySelector('#jobsBody tr')?.dataset.id, poolCatalog: document.getElementById('poolCatalogBtn').classList.contains('active') })`);
-  check('重置后回到默认总库50条（首条GD-0003）与全部6,522条', reset.rows === 50 && !reset.showAll && reset.total === '筛出 6,522 条' && reset.firstId === 'GD-0003' && reset.poolCatalog, JSON.stringify(reset));
+  const reset = await ev(`({ rows: document.querySelectorAll('#jobsBody tr').length, showAll: document.getElementById('showAllSeed').checked, total: document.getElementById('catalogCount').textContent, firstId: document.querySelector('#jobsBody tr')?.dataset.id, poolCatalog: document.getElementById('poolCatalogBtn').classList.contains('active'), rank: document.getElementById('rank').value, honors: [...document.querySelectorAll('input[name="honor"]:checked')].map(el => el.value) })`);
+  check('重置后回到默认总库50条（首条GD-0003）与全部6,522条，并恢复前10%、仅国家奖学金', reset.rows === 50 && !reset.showAll && reset.total === '筛出 6,522 条' && reset.firstId === 'GD-0003' && reset.poolCatalog && reset.rank === 'top10' && reset.honors.length === 1 && reset.honors[0] === 'national_scholarship', JSON.stringify(reset));
 
   check('页面未产生未捕获JavaScript异常', exceptions.length === 0, exceptions.join(' | '));
 
