@@ -1,0 +1,20 @@
+# Local-only files and secrets
+.env
+.env.*
+*.log
+_r*/
+_site/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
