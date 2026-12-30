@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="选调罗盘：根据院校、学历、专业、政治面貌、学生干部经历与荣誉等条件，筛选并排序选调岗位。">
+  <title>选调罗盘 · 2027选调选岗工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#planner">跳到选岗工具</a>
+
+  <div class="hero-wrap">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="选调罗盘首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.6" opacity=".55"/>
+            <circle cx="24" cy="24" r="15.5" stroke="currentColor" stroke-width="1" opacity=".35"/>
+            <path d="M24 7.5l4.2 12.3L40.5 24l-12.3 4.2L24 40.5l-4.2-12.3L7.5 24l12.3-4.2L24 7.5z" fill="currentColor"/>
+            <circle cx="24" cy="24" r="3.2" fill="#0b2846"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>选调罗盘</strong>
+          <small>XUANDIAO COMPASS</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="#planner" class="active">智能选岗</a>
+        <a href="#catalog">岗位总库</a>
+        <a href="#method">匹配方法</a>
+        <a href="#scope">数据边界</a>
+      </nav>
+      <div class="privacy-pill">
+        <span class="privacy-dot"></span>
+      <span>本地原型 · 规则本地运行</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>2027 公开选调岗位参考 · 2028 届备考工作台</div>
+        <h1>把复杂的选调条件，<br>变成一张<span>看得懂</span>的选岗表。</h1>
+        <p class="hero-lead">填写院校、学历、专业、政治面貌、学生干部经历与荣誉。先过硬资格，再按平台、名额与匹配度综合排序，每条推荐都能回溯到原始附件。</p>
+        <div class="hero-chips">
+          <span class="glass-chip">公开附件核实版</span>
+          <span class="glass-chip">39 所 985 可选</span>
+          <span class="glass-chip">92 个本科专业类</span>
+          <span class="glass-chip">逐条有来源</span>
+          <span class="glass-chip glass-chip--warn">总库推荐50条</span>
+        </div>
+        <div class="hero-metrics" aria-label="数据概况">
+        <div><strong id="heroCount">6,522</strong><span>已入库职位记录</span></div>
+          <div><strong id="heroSchoolCount">39</strong><span>可选 985 高校</span></div>
+          <div><strong id="heroMajorCount">92</strong><span>本科专业类</span></div>
+          <div><strong>100%</strong><span>规则本地判断</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="glow glow-a"></div>
+        <div class="glow glow-b"></div>
+        <div class="orbit orbit-outer"></div>
+        <div class="orbit orbit-mid"></div>
+        <div class="orbit orbit-inner"></div>
+        <div class="orbit-dashes"></div>
+        <div class="compass">
+          <div class="compass-rim"></div>
+          <div class="compass-face">
+            <span class="cardinal n">N</span><span class="cardinal e">E</span><span class="cardinal s">S</span><span class="cardinal w">W</span>
+            <svg viewBox="0 0 180 180" class="compass-star">
+              <defs>
+                <linearGradient id="needleGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#c8913f"/></linearGradient>
+              </defs>
+              <g opacity=".2" stroke="#fff" stroke-width=".7">
+                <path d="M90 14V166M14 90H166M36 36L144 144M144 36L36 144"/>
+                <circle cx="90" cy="90" r="62" fill="none"/><circle cx="90" cy="90" r="48" fill="none"/>
+              </g>
+              <path d="M90 27L103 77L153 90L103 103L90 153L77 103L27 90L77 77Z" fill="url(#needleGold)"/>
+              <path d="M90 46L97 83L134 90L97 97L90 134L83 97L46 90L83 83Z" fill="#0d3357"/>
+              <circle cx="90" cy="90" r="8" fill="#f4d590"/><circle cx="90" cy="90" r="3.3" fill="#0b2745"/>
+            </svg>
+            <span class="compass-label">选调<br>罗盘</span>
+          </div>
+        </div>
+        <div class="float-card float-reach"><i></i><div><small>冲刺</small><strong>平台上限</strong></div></div>
+        <div class="float-card float-steady"><i></i><div><small>稳妥</small><strong>条件匹配</strong></div></div>
+        <div class="float-card float-safe"><i></i><div><small>保底</small><strong>名额友好</strong></div></div>
+        <div class="art-caption">相对分档，不是录取概率</div>
+      </div>
+    </section>
+  </div>
+
+  <main id="planner" class="app-shell">
+    <aside class="profile-panel" aria-label="个人资料填写">
+      <div class="panel-heading">
+        <div>
+          <div class="panel-kicker"><span>01</span> PERSONAL PROFILE</div>
+          <h2>填写个人画像</h2>
+          <p>修改任一条件，右侧即时重算。</p>
+        </div>
+        <button class="text-btn" id="resetBtn" type="button" title="恢复为当前示例画像">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M5.1 15a8 8 0 0013.2 2.9M18.9 9A8 8 0 005.7 6.1"/></svg>
+          重置示例
+        </button>
+      </div>
+
+      <div class="profile-snapshot">
+        <div class="avatar-badge">中</div>
+        <div>
+          <strong id="snapshotTitle">中大 · 物理学本科 · 男党员</strong>
+          <span id="snapshotSub">班长／学生会经历 · 励志奖学金 · 三等奖学金</span>
+        </div>
+      </div>
+
+      <form id="profileForm" autocomplete="off" novalidate>
+        <section class="form-section">
+          <div class="section-heading"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-6 9 6-9 6-9-6z"/><path d="M7 13v5l5 3 5-3v-5"/></svg></span><h3>教育与报考身份</h3></div>
+          <div class="field-grid">
+            <div class="field field--full">
+              <label for="school">就读院校</label>
+              <div class="select-shell"><select id="school" name="school"><option value="中山大学">中山大学（院校范围已核实）</option></select></div>
+              <small class="field-help">已开放全部 39 所 985。上海／广东／海南的官方名单覆盖全部 39 所；浙江常规选调覆盖 36 所；其余省份范围未全量结构化时会标“院校待核”。</small>
+            </div>
+            <div class="field">
+              <label for="degree">最高学历层次</label>
+              <div class="select-shell"><select id="degree" name="degree"><option value="bachelor">本科</option><option value="master">硕士研究生</option><option value="doctor">博士研究生</option></select></div>
+            </div>
+            <div class="field">
+              <label for="major">专业口径</label>
+              <div class="select-shell"><select id="major" name="major"><option value="0702">物理学类（0702）</option></select></div>
+              <small class="field-help">已开放 92 个本科专业类；按职位表“专业类／门类”匹配，具体专业名称受限的岗位仍需复核。</small>
+            </div>
+            <div class="field">
+              <label for="targetYear">你的毕业届别</label>
+              <div class="select-shell"><select id="targetYear" name="targetYear"><option value="2028">2028 届</option><option value="2027">2027 届</option><option value="other">其他／往届</option></select></div>
+            </div>
+            <div class="field">
+              <label>性别</label>
+              <div class="segmented" role="radiogroup" aria-label="性别">
+                <label><input type="radio" name="gender" value="male" checked><span>男</span></label>
+                <label><input type="radio" name="gender" value="female"><span>女</span></label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3z"/></svg></span><h3>政治面貌与经历</h3></div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="politics">政治面貌</label>
+              <div class="select-shell"><select id="politics" name="politics"><option value="party">中共党员</option><option value="prep">中共预备党员</option><option value="league">共青团员</option><option value="masses">群众</option></select></div>
+            </div>
+            <div class="field">
+              <label for="cadre">学生干部经历</label>
+              <div class="select-shell"><select id="cadre" name="cadre"><option value="unknown">有经历，时长待核</option><option value="gte2">满 2 学年及以上</option><option value="1to2">满 1 学年，不足 2 学年</option><option value="lt1">有经历，但不足 1 学年</option><option value="none">暂无学生干部经历</option></select></div>
+              <small class="field-help">例如：班长、院／校学生会副部长及以上。时长只影响明确要求“2 年”的岗位。</small>
+            </div>
+          </div>
+          <div class="field field--full honor-field">
+            <label>校级荣誉与奖学金 <span class="optional">可多选</span></label>
+            <div class="check-grid">
+              <label class="check-chip"><input type="checkbox" name="honor" value="league_excellent" checked><span>校级优秀共青团员</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="league_cadre"><span>校级优秀共青团干部</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="party_excellent"><span>校级优秀共产党员</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="leader_excellent"><span>校级优秀学生干部</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="sanhao"><span>校级三好学生</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="excellent_student"><span>校级优秀学生</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="graduate_excellent"><span>校级优秀毕业生</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="volunteer_excellent"><span>校级优秀志愿者</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="scholarship_financial" checked><span>校级励志奖学金</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="scholarship_first"><span>校级一等奖学金</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="scholarship_second"><span>校级二等奖学金</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="scholarship_third" checked><span>校级三等奖学金</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="scholarship_single"><span>校级单项奖学金</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="national_scholarship"><span>国家奖学金</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="national_inspirational"><span>国家励志奖学金</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="provincial_honor"><span>省级三好学生／优秀学生干部／优秀毕业生</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="provincial_league"><span>省级优秀共青团员／团干部</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="national_honor"><span>全国性综合荣誉</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="college_honor"><span>院系级优秀学生干部／三好学生／优秀团员</span></label>
+              <label class="check-chip"><input type="checkbox" name="honor" value="other"><span>其他校级及以上表彰</span></label>
+            </div>
+            <small class="field-help">已扩展为 20 项校级／省级／国家级荣誉与奖学金选项。省份认可目录不同；只有规则明确的岗位才将其作为硬条件或替代条件。</small>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 2 5-6"/></svg></span><h3>学业与其他条件</h3></div>
+          <div class="field-grid">
+            <div class="field field--full">
+              <label for="rank">目前综合／学业排名</label>
+              <div class="select-shell"><select id="rank" name="rank"><option value="top10">专业或班级前 10%</option><option value="top30">前 10%–30%</option><option value="top50">前 30%–50%</option><option value="bottom50" selected>后 50%</option><option value="unknown">不确定／不便填写</option></select></div>
+              <small class="field-help">排名要求只在已结构化岗位中参与判断（江苏132条：106条名校优生＋26条乡镇街道）；总库推荐会剔除明确要求本科前50%且你为后50%的岗位，排名不确定或硕博学历会保留为待核。</small>
+            </div>
+          </div>
+          <div class="switch-row">
+            <label class="switch-card"><input type="checkbox" id="military" name="military"><span class="switch-ui"></span><span><strong>有参军入伍经历</strong><small>完整服役经历</small></span></label>
+            <label class="switch-card"><input type="checkbox" id="legalA" name="legalA"><span class="switch-ui"></span><span><strong>法律职业资格 A 证</strong><small>已取得或法考通过</small></span></label>
+            <label class="switch-card"><input type="checkbox" id="legalC" name="legalC"><span class="switch-ui"></span><span><strong>法律职业资格 C 证</strong><small>已取得 C 类资格；A 证请另选</small></span></label>
+          </div>
+        </section>
+
+        <div class="rule-usage-note">
+          <strong>推荐榜实际使用的结构化条件</strong>
+          <span>主榜默认从6,522条全国岗位总库中按画像筛选并排序取前50条；种子核验85条保留为人工核验参考。总库初筛使用：院校、学历、专业、政治面貌、性别；排名（江苏132条）、法律A证／C证、学生干部任职时长（江苏132条＋北京共青团市委1条）、安徽“党员／干部／表彰”等替代条件只在已结构化岗位中判定。广东、黑龙江、湖南的专业要求按官方专业参考目录匹配，其他专业名称按官方目录逐项核对。年龄、荣誉／奖学金、参军入伍经历以及其他未逐岗结构化条件不会自动淘汰，须核对官方公告。冲／稳／保是总库50条内的相对分档，不是录取概率。AI辅助解读为可选，不参与资格判断与排序。</span>
+        </div>
+
+        <button class="primary-btn" id="generateBtn" type="submit">
+          <span>生成我的选岗榜单</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="local-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span>规则筛选与排序仅在当前浏览器完成。AI 辅助解读为可选功能，只有你主动生成时才会将当前画像和榜单前 10 条发送到你配置的 API。</span></div>
+      </form>
+    </aside>
+
+    <section class="results-panel" aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <div class="panel-kicker"><span>02</span> MATCH REPORT</div>
+          <h2>我的选岗榜单 <span class="heading-wave">·</span> 2027 参考</h2>
+          <p id="resultSubtitle">正在读取岗位库…</p>
+        </div>
+        <button class="export-btn" id="exportBtn" type="button" title="导出当前筛选后的表格（UTF-8 CSV，可用 Excel 打开）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+          <span>导出当前表格</span>
+        </button>
+      </div>
+
+      <div class="pool-bar">
+        <div class="pool-switch" role="group" aria-label="推荐来源">
+          <button type="button" id="poolCatalogBtn" class="pool-btn active" aria-pressed="true">总库推荐 <small>6,522条</small></button>
+          <button type="button" id="poolSeedBtn" class="pool-btn" aria-pressed="false">种子核验 <small>85条</small></button>
+        </div>
+        <span class="pool-hint" id="poolHint">默认：从6,522条总库按画像筛选并排序，取前50条；含待核项会单独标记。</span>
+      </div>
+
+      <div id="scopeNotice" class="scope-notice" hidden></div>
+      <div id="coverageNotice" class="coverage-notice" hidden></div>
+
+      <div class="stat-grid" id="statGrid">
+        <div class="stat-card stat-total"><div class="stat-top"><span>已入榜</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg></span></div><strong id="statShown">—</strong><small id="statShownNote">最多展示前 50</small></div>
+        <div class="stat-card stat-reach"><div class="stat-top"><span>冲刺</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19l5-5M14 4c3.5 0 6 2.5 6 6l-8 8-5-5 7-9z"/><circle cx="15" cy="9" r="1.5"/></svg></span></div><strong id="statReach">—</strong><small>冲顶核心 · 优质强区</small></div>
+        <div class="stat-card stat-steady"><div class="stat-top"><span>稳妥</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span></div><strong id="statSteady">—</strong><small>高质量主攻档</small></div>
+        <div class="stat-card stat-safe"><div class="stat-top"><span>保底</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></div><strong id="statSafe">—</strong><small>相对稳妥，不是保录</small></div>
+      </div>
+
+      <div class="table-toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="searchInput" type="search" placeholder="在榜单中搜索单位、职位或代码…" aria-label="搜索榜单">
+        </div>
+        <div class="select-shell toolbar-select"><select id="provinceFilter" aria-label="意向地区筛选"><option value="all">全部意向地区</option></select></div>
+        <label class="seed-expand-toggle" id="seedExpandToggle" title="默认仅展示前50条；打开后展示全部种子匹配（含扩展备选池），不改变排序和资格结论。">
+          <input type="checkbox" id="showAllSeed">
+          <span>显示扩展备选（<span id="seedExtraCount">35</span>条）</span>
+        </label>
+        <div class="filter-count" id="filterCount"></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="jobs-table" id="jobsTable">
+            <thead>
+              <tr>
+                <th class="col-rank">排名</th>
+                <th class="col-tier">冲／稳／保</th>
+                <th class="col-region">地区</th>
+                <th class="col-job">岗位</th>
+                <th class="col-code">职位代码</th>
+                <th class="col-quota">名额</th>
+                <th class="col-reason">推荐理由／注意</th>
+                <th class="col-source">信息来源</th>
+              </tr>
+            </thead>
+            <tbody id="jobsBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="32" cy="32" r="23"/><path d="M32 18l5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12z"/></svg></div>
+          <h3>暂时没有可展示的岗位</h3>
+          <p id="emptyText">当前画像条件下没有符合的岗位，试试放宽地区筛选或核对填写项。</p>
+        </div>
+        <div class="table-footer">
+          <span><i class="legend-dot eligible"></i>资格明确</span>
+          <span><i class="legend-dot conditional"></i>条件待核（入榜但需补证）</span>
+          <span class="table-tip">点击任意一行查看逐项匹配依据</span>
+        </div>
+      </div>
+
+      <div class="result-disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.2v.2"/></svg>
+        <p><strong>请把“冲／稳／保”理解为相对分档，而不是录取概率。</strong>当前主榜来自 2027 届公开附件核实的全国岗位总库；总库推荐按已结构化条件初筛，年龄、荣誉／奖学金、参军经历以及其他未结构化要求仍需核对。最终报名以当年官方公告、职位表及资格审查为准。MVP 暂无历史报录比与分数线模型。</p>
+      </div>
+
+      <section class="ai-panel" id="aiPanel" aria-labelledby="aiPanelTitle">
+        <div class="ai-panel-head">
+          <div>
+            <div class="panel-kicker"><span>AI</span> OPTIONAL ADVICE</div>
+            <h3 id="aiPanelTitle">AI 辅助解读 <span class="ai-badge">可选 API</span></h3>
+            <p class="ai-desc">调用 OpenAI 兼容 API，对当前画像和当前榜单前 10 条推荐岗位生成准备建议与风险提醒。AI 不参与资格判断与排序，也不改变上方榜单。</p>
+          </div>
+          <div class="ai-status" id="aiStatus">检查本地 API 配置…</div>
+        </div>
+        <details class="ai-settings" id="aiSettings">
+          <summary>API 设置</summary>
+          <p class="ai-settings-note">推荐通过本地服务环境变量 <code>XD_LLM_API_KEY</code> 配置。未配置服务端密钥时，可在下方填写临时配置；密钥仅保存在当前浏览器会话，不写入服务器文件。</p>
+          <div class="ai-settings-grid">
+            <label>Base URL<input id="aiBaseUrl" type="url" placeholder="https://api.deepseek.com" autocomplete="off" spellcheck="false"></label>
+            <label>模型<input id="aiModel" type="text" placeholder="deepseek-chat" autocomplete="off" spellcheck="false"></label>
+            <label>API Key<input id="aiKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false"></label>
+          </div>
+          <div class="ai-settings-actions">
+            <button id="aiSaveSettings" type="button">保存到本次会话</button>
+            <button id="aiClearSettings" type="button">清除临时密钥</button>
+          </div>
+        </details>
+        <label class="ai-consent" for="aiConsent">
+          <input type="checkbox" id="aiConsent">
+          <span>我已知晓：点击生成后会把当前画像与当前榜单前 10 条岗位发送到我配置的 API；AI 输出仅作辅助，不替代官方公告和资格审查。</span>
+        </label>
+        <div class="ai-actions">
+          <button class="ai-generate-btn" id="aiGenerateBtn" type="button">生成 AI 辅助解读</button>
+          <button class="ai-secondary-btn" id="aiClearOutputBtn" type="button">清空结果</button>
+          <span class="ai-hint">只发送当前榜单前10条推荐岗位，不发送6,522条完整总库；未配置API时不影响规则推荐。GitHub Pages 静态部署不提供 AI 代理。</span>
+        </div>
+        <div class="ai-feedback" id="aiFeedback" role="status" aria-live="polite" hidden></div>
+        <div class="ai-output" id="aiOutput" hidden>
+          <div class="ai-output-head"><span>AI 辅助解读</span><span class="ai-output-meta" id="aiOutputMeta"></span></div>
+          <div class="ai-output-text" id="aiOutputText"></div>
+          <p class="ai-output-note">以上内容由 AI 生成，不改变上方资格判断与排序，也不构成报考资格结论；请以官方公告、职位表和资格审查为准。</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <section class="catalog-section" id="catalog">
+    <div class="section-wrap">
+      <div class="catalog-heading">
+        <div>
+          <div class="panel-kicker"><span>03</span> NATIONAL JOB CATALOG</div>
+          <h2>全国选调生岗位总库 <span class="catalog-badge">逐省接入中</span></h2>
+          <p>已入库：<strong>上海、广东、北京、天津、安徽、山西、云南、海南、山东（定向）、宁夏、新疆、浙江、黑龙江、西藏、江苏、河南、湖南、四川，共 6,522 条职位表记录</strong>（含定向、名校优生、基层选调、常规选调等官方批次）。记录行数不等于招录人数，部分行合并了多个计划；合计计划数见右侧统计。这里展示原始岗位，不代表已经完成个人资格匹配；主榜已改为从总库按画像做规则初筛，未结构化条件仍保留待核。</p>
+        </div>
+        <div class="catalog-stats">
+          <div><strong id="catalogTotal">6,522</strong><span>职位表记录</span></div>
+          <div><strong id="catalogQuotaTotal">—</strong><span>合计计划</span></div>
+          <div><strong id="catalogProvinceCount">18</strong><span>已入库省份</span></div>
+          <div><strong>31</strong><span>目标省份</span></div>
+        </div>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="search-box catalog-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="catalogSearch" type="search" placeholder="搜索单位、职位、专业、政治面貌、性别、证书、学生干部、备注…" aria-label="搜索岗位总库">
+        </div>
+        <div class="select-shell toolbar-select"><select id="catalogProvince" aria-label="总库省份筛选"><option value="all">全部已入库省份</option></select></div>
+        <div class="select-shell toolbar-select"><select id="catalogEducation" aria-label="总库学历筛选"><option value="all">全部学历要求</option><option value="bachelor">本科可报</option><option value="master">研究生可报</option></select></div>
+        <label class="catalog-profile-filter" title="只剔除明确限异性岗位；“适合男性／优先／男女比例／见公告”等表述不作为硬性限制，仍会保留。">
+          <input type="checkbox" id="catalogGenderProfile">
+          <span>按我的性别初筛</span>
+        </label>
+        <label class="catalog-profile-filter" title="只剔除政治面貌字段明确要求中共党员且无替代条件的岗位；“不限／或／优先／党员团员二选一／民主党派专岗”等保留为待核。">
+          <input type="checkbox" id="catalogPoliticsProfile">
+          <span>按我的政治面貌初筛</span>
+        </label>
+        <label class="catalog-profile-filter" title="按江苏2027选调公告，106条名校优生和26条乡镇（街道）职位均要求应届本科班级排名前50%；仅本科后50%剔除，排名不确定、硕博学历或其他省份不误剔除。">
+          <input type="checkbox" id="catalogRankProfile">
+          <span>按我的排名初筛</span>
+        </label>
+        <label class="catalog-profile-filter" title="只剔除岗位条件中明确要求法律职业资格A类/A证、且不是仅对法学专业或“优先”表述的308条岗位；未限定A类的“通过法律职业资格考试”及17条法学专业附加条件保留待核。">
+          <input type="checkbox" id="catalogLegalAProfile">
+          <span>按我的法律A证初筛</span>
+        </label>
+        <label class="catalog-profile-filter" title="目前只接入安徽202条明确写“满足下列条件之一”的岗位：115条党员／干部／表彰三选一，86条党员且干部或表彰二选一，1条按本科与研究生分别适用。院系级荣誉不计入“校级及以上表彰奖励”；其他省份替代条件保留待核。">
+          <input type="checkbox" id="catalogAlternativeProfile">
+          <span>按我的党员／干部／表彰初筛</span>
+        </label>
+        <label class="catalog-profile-filter" title="按江苏2027选调公告，106条名校优生和26条乡镇（街道）职位均要求担任学生干部满1学年；北京共青团市委1条要求2年以上共青团或学生干部经历。暂无经历或不足要求会剔除，时长待核保留。">
+          <input type="checkbox" id="catalogCadreDurationProfile">
+          <span>按我的学生干部任职时长初筛</span>
+        </label>
+          <label class="catalog-profile-filter" title="只剔除已核实不在院校范围的岗位；未结构化院校范围保留待核。当前已接入上海、广东、海南全部39所985；清华大学另已核实云南860条（含E类36条）、山西288条、安徽A/B/C/T全部206条；北京大学、中国科学技术大学、武汉大学、东南大学另已核实安徽A/B/C/T全部206条；吉林大学另已核实云南824条（E类36条待核）、山西288条；北京理工大学、华中科技大学、吉林大学另已核实安徽A/B/C类205条可报、T类1条不可报；西藏按官方40所名单，29所985通过50条，中山大学、吉林大学、东北大学、华东师范大学、华南理工大学等10所985不在名单内、50条不可报；中山大学另已核实云南824条、黑龙江、江苏、河南、湖南、四川、安徽A/B/C及浙江2条明确名单；江苏乡镇类别II 13条、安徽T类1条、西藏50条对中山大学明确不可报。">
+          <input type="checkbox" id="catalogSchoolProfile">
+          <span>按我的院校初筛</span>
+        </label>
+        <label class="catalog-profile-filter" title="仅作用于浙江定向紧缺38条无具体专业代码岗位；当前对数学类、物理学类、化学类、海洋科学类、力学类、公共卫生与预防医学类、药学类7个与附件6代码和名称一致的本科专业类判断，其他专业类待核。">
+          <input type="checkbox" id="catalogZJShortageProfile">
+          <span>按学校＋专业核对浙江定向紧缺</span>
+        </label>
+        <div class="filter-count" id="catalogCount"></div>
+        <button class="export-btn catalog-export" id="catalogExportBtn" type="button" title="导出当前总库筛选结果的全部匹配岗位">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+          <span>导出筛选结果</span>
+        </button>
+      </div>
+      <div class="catalog-school-summary" id="catalogSchoolSummary" hidden></div>
+      <div class="catalog-school-summary" id="catalogZJShortageSummary" hidden></div>
+      <div class="catalog-quickfilters" id="catalogQuickFilters" aria-label="常用条件检索"></div>
+      <div class="catalog-card">
+        <div class="table-scroll">
+          <table class="catalog-table" id="catalogTable">
+            <thead><tr><th>省份</th><th>选调单位</th><th>职位</th><th>职位代码</th><th>名额</th><th>学历</th><th>专业要求</th><th>政治面貌／其他要求</th><th>高校范围</th><th>来源</th></tr></thead>
+            <tbody id="catalogBody"></tbody>
+          </table>
+        </div>
+        <div class="catalog-pagination">
+          <span id="catalogRange">正在加载…</span>
+          <div class="pager"><button type="button" id="catalogPrev">上一页</button><span id="catalogPageInfo">1 / 1</span><button type="button" id="catalogNext">下一页</button></div>
+        </div>
+      </div>
+      <p class="catalog-footnote">当前总库已入库上海、广东、北京、天津、安徽、山西、云南、海南、山东（定向）、宁夏、新疆、浙江、黑龙江、西藏、江苏、河南、湖南、四川共18个省级地区；含定向、名校优生、基层选调、常规选调等官方批次。四川按2026-11-18官方调整后的有效计划入库：原372个职位/705人，取消12个职位（14人）、调减1个职位（1人），现有效360个职位/690人。全量职位库既用于检索与数据透明，也已接入主榜规则初筛；未结构化条件仍保留待核。“按我的性别初筛”只剔除明确限异性岗位，适合／优先／男女比例／见公告等表述均保留；“按我的政治面貌初筛”只剔除政治面貌字段明确要求党员且无替代条件的岗位，预备党员仅剔除明确要求正式党员的岗位；“按我的排名初筛”按江苏2027选调公告覆盖106条名校优生＋26条乡镇（街道）岗位，仅本科后50%画像会剔除，排名不确定、硕博画像及其他省份均保留待核；“按我的法律A证初筛”只剔除语句明确对所有报考者硬性要求A类／A证（或资格证书栏列为A类证书）的308条，A证优先6条、仅对法学相关专业附加A证条件17条以及未限定A类的“通过法律职业资格考试”均保留待核；主榜另识别20条“法律职业资格C证及以上”，A证或C证可满足。“按我的党员／干部／表彰初筛”目前只接入安徽202条明确列出“满足下列条件之一”的岗位（115条三选一、86条党员且干部或表彰二选一、1条按本硕分别适用），院系级荣誉不计入校级及以上表彰，其他省份替代条件保留待核。“按我的学生干部任职时长初筛”按江苏2027选调公告覆盖106条名校优生＋26条乡镇（街道）岗位的“担任学生干部满1学年”，并识别北京共青团市委1条“2年以上共青团或学生干部经历”：暂无经历或不足要求会剔除，时长待核保留；表彰层级因高校类别／系统可放宽，保留待核。“按我的院校初筛”目前只接入已核实范围：上海、广东、海南、湖南、黑龙江、河南、新疆、北京（定向选调317条，不含优培计划）、山东（第二批定向238条，不含第一批21所与常规选调）覆盖全部39所985；四川按公告“国家部委属或省属高校”口径，37所国家部委属985通过，中国科学技术大学、国防科技大学保留待核；宁夏186条含类别1岗位可报、3条仅类别4不可报；天津81条“全国部分双一流”岗位覆盖全部39所985，17条“天津市一流学科、一流培育学科”岗位不含985；浙江常规选调按36所（东北大学、湖南大学、西北农林科技大学除外）；江苏名校优生按官方5类（中大属类别1，华南理工、重庆大学属类别2，吉林大学属类别3，华东师大、电子科大属类别5，另有13所985不在名校优生名单），乡镇按类别I/II。中山大学已核可报6,298条（含山西面向中大288条）、明确不可报186条（含江苏乡镇类别II 13条、安徽T类1条、天津17条、宁夏3条、浙江定向紧缺66条、云南E类36条、西藏50条）、待核38条（浙江定向紧缺38条；安徽T类为166个计划的汇总行，详见名额分配表；浙江定向紧缺68条及“同时面向5所政法大学”69条、市直同时面向15所省内高校37条已按明确名单/常规选调范围判定）；清华大学已核可报6,443条、明确不可报41条、待核38条（浙江定向紧缺38条），云南按清华官方版860条（含E类36条）、山西按与本地一致的288条、安徽按官方A/B/C/T四类全部206条、西藏按官方40所名单判定；吉林大学已核可报6,233条、明确不可报251条、待核38条（浙江定向紧缺38条），云南按吉大官方版824条（与中山大学版附件SHA256一致）、山西按与本地数据行一致的288条、安徽按A/B/C类205条判定；北京大学、中国科学技术大学、武汉大学、东南大学经官网公告核实，安徽A/B/C/T四类全部206条均可报；北京理工大学、华中科技大学、吉林大学安徽A/B/C类205条可报、T类1条不可报；西藏官方附件1的40所名单含29所985，中山大学、吉林大学、东北大学、华东师范大学、华南理工大学等10所985不在名单内，其西藏50条为明确不可报；判定后北京理工大学5,152可报／184不可报／1,186待核，华中科技大学5,242／94／1,186；其余未取得官方名单或职位表的学校保留待核。“按学校＋专业核对浙江定向紧缺”仅作用于浙江定向紧缺38条无具体专业代码岗位；当前对数学类、物理学类、化学类、海洋科学类、力学类、公共卫生与预防医学类、药学类7个与附件6代码、名称一致的本科专业类判断，其余专业待核。以中山大学物理学为例，中大不在附件6物理学高校名单内，开启后该38条剔除；院校范围统计仍为学校口径。其他985按各自类别判定，页面显示对应统计。原表未列学位或政治面貌的岗位统一标示“见公告／原表未单列”，不推断为无要求。</p>
+    </div>
+  </section>
+
+  <section class="method-section" id="method">
+    <div class="section-wrap">
+      <div class="section-intro">
+        <div class="panel-kicker light"><span>04</span> HOW IT WORKS</div>
+        <h2>不是“AI 猜岗位”，而是三层可解释匹配。</h2>
+        <p>你的条件先变成硬规则，再进入岗位评分。任何一条推荐，都应能回答“为什么是它”和“凭什么我能报”。</p>
+      </div>
+      <div class="method-grid">
+        <article class="method-card"><span class="method-no">01</span><div class="method-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="17" cy="12" r="2.5"/><circle cx="13" cy="18" r="2.5"/></svg></div><h3>先过资格门槛</h3><p>院校范围、学历、专业、政治面貌、性别、干部年限等逐项判定；不满足的岗位直接移出，不靠关键词命中。</p></article>
+        <article class="method-card"><span class="method-no">02</span><div class="method-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 6 6.5.5-5 4.2 1.6 6.3L12 16.7 6.4 20l1.6-6.3-5-4.2L9.5 9 12 3z"/></svg></div><h3>再看岗位综合分</h3><p>按平台层级、部门核心度、招录名额、资格确定性与专业匹配综合打分。分数是人工规则，不是官方评价。</p></article>
+        <article class="method-card"><span class="method-no">03</span><div class="method-icon coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l6-7 4 3 6-8"/><path d="M15 6h5v5"/></svg></div><h3>分成冲／稳／保</h3><p>前20名冲刺、21–35名稳妥、36名以后保底，最多展示50条。没有历史竞争数据时，不编造“上岸概率”。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="scope-section" id="scope">
+    <div class="section-wrap scope-grid">
+      <div>
+        <div class="panel-kicker light"><span>05</span> DATA BOUNDARY</div>
+        <h2>这一版能做什么，不能做什么。</h2>
+        <p class="scope-lead">这是一个能跑的 <strong>MVP 原型</strong>：岗位总库已入库 18 个省级地区、6,522 条职位表记录；冲稳保主榜已改为从总库按画像筛选前50条，同时保留85条完全规则化种子供核验。总库仍不是全国全量，许多条件尚未逐岗结构化，我们把边界写在明面上。</p>
+        <div class="scope-badges">
+          <span>总库 18 省 6,522 条</span><span>总库推荐 50 条</span><span>39 所 985 可选</span><span>92 个本科专业类</span>
+        </div>
+      </div>
+      <div class="scope-cards">
+        <div class="scope-card good"><div class="scope-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg></div><div><h3>本轮已扩充</h3><ul><li><strong>岗位总库：</strong>已入库上海、广东、北京、天津、安徽、山西、云南、海南、山东（定向）、宁夏、新疆、浙江、黑龙江、西藏、江苏、河南、湖南、四川共 18 个省级地区、6,522 条职位表记录（合计 10,797 个计划），含定向、名校优生、基层选调、常规选调等批次，支持搜索、省份／学历筛选与分页；新增云南清华官方版E类36条／43个计划</li><li><strong>总库推荐：</strong>主榜已改为从6,522条岗位总库中按画像筛选并排序，取前50条；种子核验85条保留为完整逐项规则参考。39所985、92个本科专业类、20项荣誉奖学金继续实时联动；未逐岗结构化的条件会明确标为待核。</li></ul></div></div>
+        <div class="scope-card muted"><div class="scope-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5M12 17v.2"/><path d="M10.3 3.8L2.5 17.2A2 2 0 004.2 20h15.6a2 2 0 001.7-2.8L13.7 3.8a2 2 0 00-3.4 0z"/></svg></div><div><h3>仍在接入</h3><ul><li><strong>岗位总库还不是全国全量：</strong>尚差河北、内蒙古、辽宁、吉林、福建、江西、湖北、广西、重庆、贵州、陕西、甘肃、青海 13 个省级地区；未入库不等于没有岗位</li><li><strong>总库推荐仍是规则初筛：</strong>6,522条已纳入主榜候选，但年龄、荣誉／奖学金、参军经历、部分院校范围和排名等尚未逐岗结构化；这些项目会保留待核，不会自动当作可报</li><li>甘肃官方无逐岗职位表；辽宁官方公告只公布地区名额计划；中央选调内部岗位不公开；暂无历史报录比、进面分数与真实录取概率模型</li></ul></div></div>
+      </div>
+    </div>
+    <div class="section-wrap age-reference-wrap">
+      <details class="age-reference">
+        <summary>年龄条件参考（2027届公告口径 · 仅参考，不自动筛选）</summary>
+        <p class="age-reference-note">以下年龄条件摘自已核对的2027届官方公告，仅作2028届备考参考；2028届公告的年龄上限／出生日期通常相应顺延一年，最终以当年公告为准。本工具不按出生日期自动筛选，年龄不参与当前初筛结果。</p>
+        <div class="age-reference-scroll">
+          <table>
+            <thead><tr><th>省份</th><th>本科</th><th>硕士</th><th>博士</th><th>备注</th></tr></thead>
+            <tbody>
+              <tr><td>四川</td><td>25周岁以下（2000-11-03至2008-11-03出生）</td><td>30周岁以下（1995-11-03至2008-11-03出生）</td><td>32周岁以下（1993-11-03至2008-11-03出生）</td><td>服务基层项目人员、参军入伍经历放宽3周岁</td></tr>
+              <tr><td>浙江</td><td>不超过25周岁（2000年10月以后出生）</td><td>不超过28周岁（1997年10月以后出生）</td><td>不超过30周岁（1995年10月以后出生）</td><td>截至2026年10月；参军入伍经历放宽2岁</td></tr>
+              <tr><td>山东</td><td>25周岁以下</td><td>30周岁以下</td><td>35周岁以下</td><td>截至2026-10-31；5年制及以上每增1年放宽1岁；参军顺延2年（报考手册）</td></tr>
+              <tr><td>山西</td><td>2000-12-01以后出生</td><td>1997-12-01以后出生</td><td>1993-12-01以后出生</td><td>参军入伍经历放宽2岁</td></tr>
+              <tr><td>西藏</td><td>不超过25周岁（2001年1月及以后出生）</td><td>不超过30周岁（1996年1月及以后出生）</td><td>不超过35周岁（1991年1月及以后出生）</td><td>年满18周岁（2008年12月及以前出生）</td></tr>
+              <tr><td>江苏</td><td>一般2002-07-01以后出生</td><td>一般1999-07-01以后出生</td><td>一般1996-07-01以后出生</td><td>参军按服役年限适当放宽</td></tr>
+              <tr><td>天津</td><td>以公告／职位表为准</td><td>以公告／职位表为准</td><td>以公告／职位表为准</td><td>总库有2条职位分别写26周岁、30周岁以下；未逐岗结构化</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="age-reference-sources">依据：四川省委组织部2027基层选调公告、浙江省委组织部2027选调公告、山东省2027选调生公告及报考手册、山西省2027面向中山大学选调公告、西藏自治区2027定向选调公告、江苏省委组织部2027选调公告、天津2027定向招录选调生公告（均见学校范围清单或本地官方留档）。</p>
+      </details>
+    </div>
+
+    <div class="section-wrap coverage-wrap">
+      <div class="coverage-heading">
+        <div>
+          <div class="panel-kicker light"><span>06</span> COVERAGE LEDGER</div>
+          <h3>31个省级地区覆盖与受阻清单</h3>
+          <p>按官方证据逐省记录：已入库不等于已覆盖所有批次，未入库不等于当地没有岗位。核验日期：2026-12-29。</p>
+      <p class="coverage-download"><a href="来源校验清单.csv" download>官方附件 SHA256 清单（CSV）</a><span>28条来源 · 29份文件</span><a href="source-manifest.json" target="_blank" rel="noopener noreferrer">JSON</a></p>
+      <p class="coverage-download"><a href="学校范围校验清单.csv" download>学校范围 SHA256 清单（CSV）</a><span>41条来源 · 41份文件</span><a href="school-source-manifest.json" target="_blank" rel="noopener noreferrer">JSON</a></p>
+        </div>
+        <div class="coverage-summary"><strong id="coverageSummary">—</strong><span>已入库 / 31个省级地区</span></div>
+      </div>
+      <div id="coverageGrid" class="coverage-grid" aria-label="31个省级地区覆盖与受阻清单"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.6" opacity=".6"/><path d="M24 7.5l4.2 12.3L40.5 24l-12.3 4.2L24 40.5l-4.2-12.3L7.5 24l12.3-4.2L24 7.5z" fill="currentColor"/></svg></span><div><strong>选调罗盘</strong><small>让每一次选岗都有据可查</small></div></div>
+    <p>非官方工具 · 2027 届数据仅供 2028 届参考 · 最终以官方公告为准</p>
+  </footer>
+
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="major-reference.js"></script>
+<script src="catalog.js"></script>
+  <script src="coverage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
