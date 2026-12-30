@@ -21,8 +21,8 @@
     gender: 'male',
     politics: 'party',
     cadre: 'unknown',
-    rank: 'bottom50',
-    honors: ['league_excellent', 'scholarship_financial', 'scholarship_third'],
+    rank: 'top10',
+    honors: ['national_scholarship'],
     military: false,
     legalA: false,
     legalC: false
@@ -265,7 +265,7 @@ const CATALOG_MAJOR_TEXT_CORRECTIONS = {
     catalogUseProfileZJShortage: false,
     profileGender: 'male',
     profilePolitics: 'party',
-    profileRank: 'bottom50',
+    profileRank: 'top10',
     profileDegree: 'bachelor',
     profileLegalA: false,
     profileLegalC: false,
@@ -2024,7 +2024,7 @@ const CATALOG_MAJOR_TEXT_CORRECTIONS = {
       updateSnapshot();
       calculateAndRender();
       if (state.catalogUseProfileGender || state.catalogUseProfilePolitics || state.catalogUseProfileRank || state.catalogUseProfileLegalA || state.catalogUseProfileAlternative || state.catalogUseProfileCadreDuration || state.catalogUseProfileSchool || state.catalogUseProfileZJShortage) renderCatalog();
-      showToast('已恢复示例画像：中大 · 物理学本科 · 男党员');
+      showToast('已恢复示例画像：中大 · 物理学本科 · 男党员 · 排名前10% · 国家奖学金');
     });
     $('searchInput').addEventListener('input', (e) => { state.query = e.target.value || ''; renderTable(); });
     $('provinceFilter').addEventListener('change', () => calculateAndRender());
